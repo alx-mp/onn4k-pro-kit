@@ -1,9 +1,11 @@
 # onn4k-pro-kit
 
-**Runbook completo (apto para agentes de IA) para liberar, rootear, limpiar y personalizar el reproductor onn 4K / onn 4K Pro (Android TV / Google TV), todo desde la computadora.**
-*Agent-grade runbook to unlock, root, debloat, ad-block and customize the Walmart onn 4K Pro Android TV box, entirely from a PC.*
+**Runbook (apto para agentes de IA) para liberar, rootear, limpiar y personalizar el onn. 4K Pro (Android TV / Google TV), todo desde la computadora.**
+*Agent-grade runbook to unlock, root, debloat, ad-block and customize the Walmart onn 4K Pro, entirely from a PC.*
 
-> Esta guía está escrita para ejecutarse **directo y sin tanteo**: documenta el proceso real, en orden, con los comandos exactos y con una sección de **errores ya cometidos** para que ni una persona ni un agente de IA los repitan.
+> **Modelo soportado: onn. 4K Pro 2024 (`jarvis`/`SNA`).** El modelo nuevo **2026 no está cubierto acá**; tiene su propia guía: <https://github.com/openensemble/onn-4k-pro-2026-unlock-root>.
+
+> Guía directa: el proceso real en orden, con los comandos exactos y una sección de errores ya cometidos para no repetirlos.
 
 **Keywords:** onn 4k pro, onn 4k root, onn 4k unlock bootloader, android tv root, magisk android tv, adblock android tv, youtube sin anuncios android tv, tizentube, debloat android tv, google tv root, agent runbook.
 
@@ -31,6 +33,7 @@
 ## Índice
 
 - [Probado en (equipo y versiones reales)](#probado-en-equipo-y-versiones-reales)
+- [Bloqueo de región en el primer arranque](#bloqueo-de-región-en-el-primer-arranque)
 0. [Requisitos y materiales](#fase-0--requisitos-y-materiales)
 1. [Fase 1 — Desbloqueo del bootloader (con USB)](#fase-1--desbloqueo-del-bootloader-con-usb)
 2. [Fase 2 — Conexión inalámbrica estable (ADB)](#fase-2--conexión-inalámbrica-estable-adb)
@@ -52,7 +55,9 @@
 
 ## Probado en (equipo y versiones reales)
 
-Esta guía se ejecutó y verificó sobre **un equipo real**. Datos medidos, no estimados:
+<p align="center"><img src="assets/device-label.png" width="520" alt="Etiqueta inferior del equipo: onn. 4K Pro Streaming Device, Google TV (número de serie oculto)"></p>
+
+Datos medidos sobre el equipo real:
 
 | Dato | Valor |
 | --- | --- |
@@ -84,6 +89,16 @@ Esta guía se ejecutó y verificó sobre **un equipo real**. Datos medidos, no e
 | StevenBlack hosts | lista + módulo Magisk | adblock de sistema |
 
 > El **desbloqueo y root** de este modelo (2024, jarvis/SNA) están documentados y probados por el proyecto de referencia **[openensemble/onn-4k-pro-unlock-root](https://github.com/openensemble/onn-4k-pro-unlock-root)** (de otra persona). Esta guía **enlaza y acredita** esa parte; el resto (conexión, adblock, debloat, launcher, YouTube, limpieza) es lo que configuramos nosotros.
+
+---
+
+## Bloqueo de región en el primer arranque
+
+El onn. 4K Pro solo se habilita en **EE. UU. y Puerto Rico**, y **corta el setup si detecta una VPN**. Fuera de esa región aparece esto:
+
+<p align="center"><img src="assets/region-vpn-block.png" width="420" alt="Pantalla del onn: Se detectó una región o VPN no compatible"></p>
+
+Cómo lo pasamos: dar internet por una red que ya presente una **IP de EE. UU. aguas arriba**, con la VPN en el **router o extensor**, no como app de VPN dentro del onn. Así el equipo ve una conexión normal de EE. UU. y no marca VPN. Con la VPN activada dentro del onn, el setup se detiene en esa pantalla.
 
 ---
 
@@ -134,6 +149,10 @@ adb shell getprop ro.boot.vbmeta.device_state   # -> unlocked
 adb shell getprop ro.boot.verifiedbootstate      # -> orange
 ```
 
+El desbloqueo pasa por una pantalla de recovery con la opción de *factory data reset* (acá, build `16202347` en `jarvis`/`SNA`):
+
+<p align="center"><img src="assets/recovery-factory-reset.png" width="640" alt="Recovery del onn mostrando factory data reset, build 16202347"></p>
+
 ---
 
 ## Fase 2 — Conexión inalámbrica estable (ADB)
@@ -152,6 +171,10 @@ adb connect <IP_EQUIPO>:<PUERTO_CONEXION>     # ¡el puerto de conexión es OTRO
 adb devices                                   # debe decir "device"
 export ANDROID_SERIAL=<IP_EQUIPO>:<PUERTO_CONEXION>
 ```
+
+La pantalla de *Depuración inalámbrica* muestra la IP:puerto y el nombre del dispositivo (acá tapados):
+
+<p align="center"><img src="assets/wireless-debugging.png" width="380" alt="Pantalla de Depuración inalámbrica del onn con IP y nombre ocultos"></p>
 
 ### 2.2 Puente TCP estable (recomendado para agentes)
 
