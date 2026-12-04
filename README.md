@@ -68,6 +68,7 @@ Esta guía se ejecutó y verificó sobre **un equipo real**. Datos medidos, no e
 | Bootloader | `01.01.260304.175641` |
 | Root | **Magisk 30.7** (30700) |
 | ADB / platform-tools | **37.0.1** |
+| Computadora (host) | **Fedora Linux 45** (kernel 7.3.x, x86_64) — sirve cualquier SO con `adb`/`fastboot` |
 | Fechas | desbloqueo/root verificado en **2026**; personalización en **diciembre 2026** |
 
 **Software instalado (versiones usadas):**
